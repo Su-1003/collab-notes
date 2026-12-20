@@ -30,6 +30,8 @@ flowchart TD
 
 在 GitHub `Settings → Emails` 复制自己的 noreply 地址。下面只设置当前仓库；开启网页邮箱隐私选项不会自动修改本地 Git 配置或已有提交。
 
+若推送时出现 `GH007`（提交中的私人邮箱会被公开），不要关闭邮箱隐私保护；先按 [协作排障速查](troubleshooting.md) 的说明修正提交身份，再重新推送。
+
 ```bash
 git config --local user.name "<your-display-name>"
 git config --local user.email "<your-github-noreply-email>"

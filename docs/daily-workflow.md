@@ -85,6 +85,8 @@ gh pr create --repo Su-1003/collab-notes --base main
 
 Fork 用户若被要求选择 head，选择自己的 Fork 和对应分支。不要在命令里写入访问 Token。
 
+PR 描述应说明为什么改、改了什么、怎样验证；Draft PR、关联 Issue 的关闭关键词以及如何回应审查意见，见 [Issue、PR 描述与代码审查](review-and-issues.md)。
+
 ## 5. 处理审查并收尾
 
 在同一分支修改并追加提交，重新检查后 `git push`，PR 会更新。主干有新变化时，可在干净的功能分支执行：
