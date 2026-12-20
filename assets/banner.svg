@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="collab-notes banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="55%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#111d2e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="50%" stop-color="#3fb950"/>
+      <stop offset="100%" stop-color="#a371f7"/>
+    </linearGradient>
+    <linearGradient id="branchA" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#79c0ff"/>
+    </linearGradient>
+    <linearGradient id="branchB" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3fb950"/>
+      <stop offset="100%" stop-color="#56d364"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#30363d" stroke-width="0.6" opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Left Title Block -->
+  <g transform="translate(68, 86)">
+    <rect x="0" y="0" width="178" height="28" rx="14" fill="#1f6feb" fill-opacity="0.18" stroke="#58a6ff" stroke-opacity="0.45"/>
+    <text x="16" y="19" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">GIT · GITHUB · NOTES</text>
+
+    <text x="0" y="84" fill="#f0f6fc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="700" letter-spacing="-0.5">collab-notes</text>
+    <text x="0" y="124" fill="#8b949e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19">Git &amp; GitHub Workflow · Commit Conventions · Privacy Checklist</text>
+
+    <g transform="translate(0, 148)">
+      <rect x="0" y="0" width="132" height="30" rx="8" fill="#21262d" stroke="#30363d"/>
+      <circle cx="18" cy="15" r="5" fill="#58a6ff"/>
+      <text x="32" y="20" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Co-authored</text>
+
+      <rect x="144" y="0" width="142" height="30" rx="8" fill="#21262d" stroke="#30363d"/>
+      <circle cx="162" cy="15" r="5" fill="#3fb950"/>
+      <text x="176" y="20" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">PR Strategies</text>
+
+      <rect x="298" y="0" width="148" height="30" rx="8" fill="#21262d" stroke="#30363d"/>
+      <circle cx="316" cy="15" r="5" fill="#a371f7"/>
+      <text x="330" y="20" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Privacy Guard</text>
+    </g>
+  </g>
+
+  <!-- Right Git Graph Graphic -->
+  <g transform="translate(740, 56)">
+    <rect x="0" y="0" width="396" height="208" rx="14" fill="#0d1117" fill-opacity="0.78" stroke="#30363d" stroke-width="1.2"/>
+    <circle cx="22" cy="20" r="5" fill="#f85149" opacity="0.85"/>
+    <circle cx="40" cy="20" r="5" fill="#d29922" opacity="0.85"/>
+    <circle cx="58" cy="20" r="5" fill="#3fb950" opacity="0.85"/>
+    <text x="80" y="24" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">workflow-graph.git</text>
+    <line x1="0" y1="38" x2="396" y2="38" stroke="#30363d" stroke-width="1"/>
+
+    <!-- main branch -->
+    <line x1="42" y1="90" x2="354" y2="90" stroke="url(#branchA)" stroke-width="4" stroke-linecap="round"/>
+    <!-- feature branch -->
+    <path d="M 102 90 C 122 90, 128 152, 152 152 L 246 152 C 270 152, 276 90, 296 90" fill="none" stroke="url(#branchB)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- nodes -->
+    <circle cx="52" cy="90" r="9" fill="#0d1117" stroke="#58a6ff" stroke-width="4"/>
+    <circle cx="102" cy="90" r="9" fill="#0d1117" stroke="#58a6ff" stroke-width="4"/>
+    <circle cx="166" cy="152" r="9" fill="#0d1117" stroke="#3fb950" stroke-width="4"/>
+    <circle cx="232" cy="152" r="9" fill="#0d1117" stroke="#3fb950" stroke-width="4"/>
+    <circle cx="296" cy="90" r="10" fill="#a371f7" stroke="#f0f6fc" stroke-width="2.5"/>
+    <circle cx="348" cy="90" r="9" fill="#0d1117" stroke="#58a6ff" stroke-width="4"/>
+
+    <!-- labels -->
+    <text x="40" y="68" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">main</text>
+    <text x="150" y="182" fill="#56d364" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">feat / docs PR</text>
+    <text x="274" y="68" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">merge</text>
+  </g>
+</svg>
