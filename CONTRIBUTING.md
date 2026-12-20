@@ -1,6 +1,6 @@
 # 贡献指南
 
-欢迎补充可以复用的 Git / GitHub 协作经验，或纠正现有说明。问答放在 [Discussions](https://github.com/Su-1003/collab-notes/discussions)；文档错误和改进建议可以通过 Issue 或 PR 提交。
+欢迎补充可以复用的 Git / GitHub 协作经验，或纠正现有说明。问答放在 [Discussions](https://github.com/Su-1003/collab-notes/discussions)；文档错误和改进建议可以通过 Issue 或 PR 提交。如何写清反馈、PR 描述与审查意见，见 [Issue、PR 描述与代码审查](docs/review-and-issues.md)。
 
 ## 内容要求
 
@@ -8,7 +8,7 @@
 - 命令写明前提、适用分支和预期影响；区分本地未推送与公共历史，不把强推和丢弃改动当作默认解法。
 - GitHub 平台行为附官方来源；区分官方说明、已复现结果与尚未验证的推测。
 - 示例使用相对路径和占位符，避免真实邮箱、凭据、日志和私人截图。发布前完成 [隐私自查](docs/open-source-privacy-checklist.md)。
-- 文档之间优先使用相对链接；Mermaid 图应在 GitHub 预览中人工确认。
+- 文档之间优先使用相对链接；新增或改名文档时同步更新 README 目录与相邻页面的入口；Mermaid 图应在 GitHub 预览中人工确认。
 
 ## 修改与验证
 

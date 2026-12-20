@@ -1,5 +1,7 @@
 # PR 流程与合并策略（PR & Merge Strategies）
 
+PR 描述应写清原因、验证与影响，审查意见应逐条处理；具体做法和关联 Issue 的关闭关键词见 [Issue、PR 描述与代码审查](review-and-issues.md)。本页聚焦如何选择合并方式。
+
 ## 1. 标准 PR 协作时序图
 
 ```mermaid

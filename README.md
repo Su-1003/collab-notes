@@ -10,7 +10,8 @@ Git 与 GitHub 日常协作工作流、提交规范与开源发布自查速查�
 ## 从这里开始
 
 - **第一次参与协作**：按 [日常协作操作指南](docs/daily-workflow.md) 从克隆走到 PR；没有仓库写权限时使用 Fork 流程。
-- **遇到冲突或推送被拒绝**：查看 [冲突处理与撤销恢复](docs/conflicts-and-recovery.md)，先确认状态，再选命令。
+- **遇到报错或冲突**：先用 [协作排障速查](docs/troubleshooting.md) 定位推送、拉取与合并报错；non-fast-forward、冲突与撤销见 [冲突处理与撤销恢复](docs/conflicts-and-recovery.md)。
+- **写 PR 或参与审查**：参考 [Issue、PR 描述与代码审查](docs/review-and-issues.md)，把改动理由、验证与意见回应写清楚。
 - **准备公开改动**：完成 [隐私自查](docs/open-source-privacy-checklist.md)，再推送分支。
 - **补充本仓库**：阅读 [贡献指南](CONTRIBUTING.md)，修改文档后运行格式和链接检查。
 
@@ -35,6 +36,8 @@ flowchart LR
 | [🧰 冲突处理与撤销恢复](docs/conflicts-and-recovery.md) | non-fast-forward、merge / rebase 冲突、取消暂存、revert 与 reflog |
 | [🔎 差异与提交范围](docs/diff-and-history.md) | 两点 / 三点对照、可复现实验、PR 带入旧内容的排查顺序 |
 | [🛡️ 开源发布隐私自查清单](docs/open-source-privacy-checklist.md) | 推送前 5 步检查流、泄露应急止损流程图、noreply 邮箱配置与 `.gitignore` 模板 |
+| [🧭 协作排障速查](docs/troubleshooting.md) | 缺少 upstream、分叉拉取、本地文件阻止合并、不相关历史、`index.lock` 与游离提交的报错对照及恢复步骤 |
+| [💬 Issue、PR 描述与代码审查](docs/review-and-issues.md) | 问题反馈、PR 描述与关闭关键词、审查结论、建议修改与意见闭环 |
 
 ## 讨论与问答（Discussions）
 
