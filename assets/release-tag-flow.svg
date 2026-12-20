@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="SemVer tag and GitHub Release workflow">
+  <defs>
+    <linearGradient id="bgRel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#131c2b"/>
+    </linearGradient>
+    <marker id="arrRel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="260" rx="16" fill="url(#bgRel)"/>
+  <text x="48" y="44" fill="#f0f6fc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700">Annotated Tag &amp; GitHub Release Pipeline</text>
+  <text x="48" y="68" fill="#8b949e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">Verify clean main -> create annotated SemVer tag -> push single tag -> publish Release Notes</text>
+
+  <g transform="translate(48, 98)">
+    <rect x="0" y="0" width="235" height="112" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+    <text x="18" y="32" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700">STEP 1 · Sync main</text>
+    <text x="18" y="60" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git switch main</text>
+    <text x="18" y="82" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git pull --ff-only</text>
+
+    <line x1="240" y1="56" x2="282" y2="56" stroke="#58a6ff" stroke-width="2.4" marker-end="url(#arrRel)"/>
+
+    <rect x="290" y="0" width="245" height="112" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
+    <text x="308" y="32" fill="#56d364" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700">STEP 2 · Annotated Tag</text>
+    <text x="308" y="60" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git tag -a v1.2.0</text>
+    <text x="308" y="82" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">MAJOR.MINOR.PATCH</text>
+
+    <line x1="540" y1="56" x2="582" y2="56" stroke="#58a6ff" stroke-width="2.4" marker-end="url(#arrRel)"/>
+
+    <rect x="590" y="0" width="245" height="112" rx="12" fill="#161b22" stroke="#a371f7" stroke-width="1.6"/>
+    <text x="608" y="32" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700">STEP 3 · Push Tag</text>
+    <text x="608" y="60" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git push origin v1.2.0</text>
+    <text x="608" y="82" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Avoid blind --tags</text>
+
+    <line x1="840" y1="56" x2="882" y2="56" stroke="#58a6ff" stroke-width="2.4" marker-end="url(#arrRel)"/>
+
+    <rect x="890" y="0" width="214" height="112" rx="12" fill="#161b22" stroke="#f0883e" stroke-width="1.6"/>
+    <text x="908" y="32" fill="#ffa657" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700">STEP 4 · Release</text>
+    <text x="908" y="60" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">gh release create</text>
+    <text x="908" y="82" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">--generate-notes</text>
+  </g>
+</svg>

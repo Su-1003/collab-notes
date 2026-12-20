@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Git four zones and command flow diagram">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f0883e"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="380" rx="16" fill="url(#bg4)"/>
+  <text x="48" y="46" fill="#f0f6fc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700">Git Four Zones &amp; Command Flow</text>
+  <text x="48" y="70" fill="#8b949e" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">Forward flow (blue/green) vs. safe undo &amp; sync commands (orange)</text>
+
+  <!-- 4 Zone Cards -->
+  <g transform="translate(48, 102)">
+    <!-- Zone 1 -->
+    <rect x="0" y="0" width="230" height="106" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="1.8"/>
+    <text x="20" y="34" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="700">1. Working Tree</text>
+    <text x="20" y="60" fill="#c9d1d9" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">Local edited files</text>
+    <text x="20" y="84" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git status / git diff</text>
+
+    <!-- Zone 2 -->
+    <rect x="290" y="0" width="230" height="106" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="1.8"/>
+    <text x="310" y="34" fill="#56d364" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="700">2. Staging Area</text>
+    <text x="310" y="60" fill="#c9d1d9" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">Next commit snapshot</text>
+    <text x="310" y="84" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git diff --cached</text>
+
+    <!-- Zone 3 -->
+    <rect x="580" y="0" width="230" height="106" rx="12" fill="#161b22" stroke="#a371f7" stroke-width="1.8"/>
+    <text x="600" y="34" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="700">3. Local Repo</text>
+    <text x="600" y="60" fill="#c9d1d9" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">HEAD &amp; local branches</text>
+    <text x="600" y="84" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git log / git reflog</text>
+
+    <!-- Zone 4 -->
+    <rect x="870" y="0" width="234" height="106" rx="12" fill="#161b22" stroke="#f78166" stroke-width="1.8"/>
+    <text x="890" y="34" fill="#ffa198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="700">4. Remote Repo</text>
+    <text x="890" y="60" fill="#c9d1d9" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14">origin / upstream</text>
+    <text x="890" y="84" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">GitHub branches &amp; PRs</text>
+
+    <!-- Forward Arrows -->
+    <line x1="234" y1="42" x2="282" y2="42" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <text x="236" y="28" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git add</text>
+
+    <line x1="524" y1="42" x2="572" y2="42" stroke="#3fb950" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+    <text x="520" y="28" fill="#56d364" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">commit</text>
+
+    <line x1="814" y1="42" x2="862" y2="42" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <text x="816" y="28" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">push</text>
+
+    <!-- Backward / Undo Paths -->
+    <path d="M 405 114 L 405 154 L 115 154 L 115 114" fill="none" stroke="#f0883e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowOrange)"/>
+    <rect x="176" y="139" width="168" height="26" rx="6" fill="#0d1117" stroke="#f0883e" stroke-opacity="0.6"/>
+    <text x="188" y="156" fill="#f0883e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git restore --staged</text>
+
+    <path d="M 695 114 L 695 204 L 405 204 L 405 168" fill="none" stroke="#f0883e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowOrange)"/>
+    <rect x="462" y="190" width="176" height="26" rx="6" fill="#0d1117" stroke="#f0883e" stroke-opacity="0.6"/>
+    <text x="474" y="207" fill="#f0883e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git commit --amend</text>
+
+    <path d="M 987 114 L 987 154 L 740 154 L 740 114" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <rect x="816" y="139" width="96" height="26" rx="6" fill="#0d1117" stroke="#3fb950" stroke-opacity="0.6"/>
+    <text x="830" y="156" fill="#56d364" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git fetch</text>
+
+    <path d="M 987 166 L 987 228 L 695 228 L 695 214" fill="none" stroke="#f0883e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowOrange)"/>
+    <rect x="760" y="214" width="194" height="26" rx="6" fill="#0d1117" stroke="#f0883e" stroke-opacity="0.6"/>
+    <text x="772" y="231" fill="#f0883e" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">git revert (public PR)</text>
+  </g>
+</svg>
