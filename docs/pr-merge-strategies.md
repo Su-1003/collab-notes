@@ -15,7 +15,7 @@ sequenceDiagram
         Author->>Repo: 4. 在同一分支补充 commit 并推送
     end
     Author->>Repo: 5. 选择 Merge / Squash / Rebase 合入 main
-    Repo-->>Author: 6. 删除已合并的临时分支
+    Author->>Repo: 6. 确认无独有工作后，按需删除已合并分支
 ```
 
 ## 2. 分支命名约定
@@ -29,18 +29,44 @@ sequenceDiagram
 
 ## 3. 三种合并策略对比与分支图
 
-### 分支合并形态示意（`gitGraph`）
+### 三种策略分别示意
+
+以下从相同的分叉开始，分别展示结果；`F1` / `F2` 是功能分支提交，`B` 是主干的新提交。
+
+**Merge**：保留原提交，增加双亲的合并提交 `M`。
 
 ```mermaid
 gitGraph
-    commit id: "init"
-    branch feat/guide
-    checkout feat/guide
-    commit id: "draft-1"
-    commit id: "polish-2"
+    commit id: "A"
+    branch feature
+    commit id: "F1"
+    commit id: "F2"
     checkout main
-    merge feat/guide id: "Merge commit (保留分叉与原SHA)"
-    commit id: "Squash commit (压成单条线性提交)"
+    commit id: "B"
+    merge feature id: "M"
+```
+
+**Squash**：主干只增加一个新提交 `S`；功能分支上的原提交没有成为 `S` 的祖先。
+
+```mermaid
+gitGraph
+    commit id: "A"
+    branch feature
+    commit id: "F1"
+    commit id: "F2"
+    checkout main
+    commit id: "B"
+    commit id: "S (F1 + F2)"
+```
+
+**Rebase and merge**：GitHub 在主干重放每条提交，得到新的 SHA；图中只画合入后的主干。
+
+```mermaid
+gitGraph
+    commit id: "A"
+    commit id: "B"
+    commit id: "F1-new"
+    commit id: "F2-new"
 ```
 
 ### 选型对比表
@@ -52,11 +78,14 @@ gitGraph
 | **Rebase and merge** | 将分支 commit 逐个重放到 `main` 顶部，无 merge 节点 | 线性历史且保留独立 commit 粒度 | 团队对每个 commit 质量要求极高、偏好线性历史的仓库 |
 
 > [!NOTE]
-> 使用 **Squash and merge** 时，GitHub 会自动把 PR 中各个 commit 的 `Co-authored-by` 汇总到压缩后的提交说明里，不会丢失共同作者信息。
+> **Squash 不应被当作共同作者信息一定保留的保证。** 默认提交说明取决于仓库设置和提交数量，并且可以被编辑。合并前检查最终说明，保留或补上正确的 `Co-authored-by` trailer；合并后再核对提交页。Squash 合入后，后续工作从更新后的 `main` 新建分支，避免继续复用旧分支带入已合入的提交。
+
+本仓库以一项主题对应一个 PR 为宜；零碎修订较多时可选 Squash，需要原始 SHA 时选择 Merge。最终服从仓库允许的合并方式及分支规则。
 
 ## 4. PR 提交前自查与回退速查
 
 ### 提交前检查
+
 - [ ] Diff 中只包含本次 PR 目标相关改动，没有混入临时文件或无关格式化。
 - [ ] 已验证相关构建、脚本或文档链接正常。
 - [ ] 已排查本地绝对路径、邮箱与凭据（见 [开源发布隐私自查清单](open-source-privacy-checklist.md)）。
@@ -64,13 +93,23 @@ gitGraph
 ### 常见回退命令
 
 - **未推送到远端**（修改最近一次提交说明或漏加文件）：
+
   ```bash
   git commit --amend
   ```
-- **已推送到公共主干 `main`**（避免强推改写他人历史，用反向提交安全撤销）：
+
+- **已合入公共主干的普通提交或 Squash 提交**（在新分支上用反向提交撤销，再提交 PR）：
+
   ```bash
   git revert <commit-sha>
   ```
+
+- **合并提交**不能直接套用上面的命令；需要确认主线父提交，再考虑 `git revert -m 1 <merge-sha>`。详见 [冲突处理与撤销恢复](conflicts-and-recovery.md)。
+
+## 5. 官方依据
+
+- [GitHub：Pull request merges](https://docs.github.com/en/pull-requests/reference/pull-request-merges)
+- [Git：git-revert](https://git-scm.com/docs/git-revert)
 
 ---
 

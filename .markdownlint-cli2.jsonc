@@ -1,0 +1,12 @@
+{
+  "globs": ["**/*.md", ".github/**/*.md"],
+  "ignores": ["node_modules/**", "lychee/**"],
+  "config": {
+    "default": true,
+    // Chinese prose and comparison tables need not be wrapped to 80 columns.
+    "MD013": false,
+    "MD033": { "allowed_elements": ["br"] },
+    // Chinese display widths vary by renderer; enforce table syntax, not padding.
+    "MD060": false
+  }
+}

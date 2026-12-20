@@ -1,0 +1,21 @@
+# Secrets and personal configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+
+# Local artifacts
+node_modules/
+*.log
+*.bak
+tmp/
+logs/
+lychee/
+.lycheecache
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+name: 文档反馈
+description: 报告错误、失效链接或可复用的协作经验
+title: "docs: "
+body:
+  - type: markdown
+    attributes:
+      value: 请只提交已脱敏的信息，不要粘贴真实凭据、完整日志或个人路径。一般使用问题也可前往 Discussions。
+  - type: input
+    id: location
+    attributes:
+      label: 文档位置
+      description: 文件相对路径、章节名或链接；新主题可写“新增”。
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题或建议
+      description: 说明原文、实际表现和预期；命令问题请提供脱敏后的最小复现步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 验证依据
+      description: 官方文档链接、Git 版本、操作系统，以及已验证或尚未验证的部分。
