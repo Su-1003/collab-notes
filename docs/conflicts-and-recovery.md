@@ -1,5 +1,7 @@
 # 冲突处理与撤销恢复
 
+![Git 四大区域与命令流向图](../assets/git-four-zones.svg)
+
 先执行 `git status` 和 `git diff` 确认当前状态；以下命令按场景选择。涉及 `<path>` 或 `<commit-sha>` 时先替换，不要顺序执行整页命令。
 
 缺少 upstream、本地文件阻止合并、不相关历史、`index.lock` 或游离提交等其他报错，先查 [协作排障速查](troubleshooting.md)。
